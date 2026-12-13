@@ -5,9 +5,7 @@ const languageSelector = document.querySelector('#language-selector');
 const languageCookieName = 'wedding-language';
 const guestId = new URLSearchParams(window.location.search).get('id');
 const rsvpSection = document.querySelector('#rsvp-section');
-const rsvpEyebrow = document.querySelector('#rsvp-eyebrow');
 const rsvpTitle = document.querySelector('#rsvp-title');
-const rsvpMessage = document.querySelector('#rsvp-message');
 const rsvpActions = document.querySelector('#rsvp-actions');
 const rsvpStatus = document.querySelector('#rsvp-status');
 
@@ -16,14 +14,10 @@ const translations = {
     pageTitle: 'Wedding invitation',
     greeting: 'Hello!',
     personalGreeting: 'Hello, {name}!',
-    invitation: 'Wedding invitation',
-    intro: 'This is the opening section — scroll down to discover the rest of the invitation.',
     dayTitle: 'The big day',
     dayText: 'December 28th, 2026\n2 PM\nAt Gasta Residence',
     celebrationTitle: 'Celebration',
     celebrationText: 'After the ceremony we would like to invite you to a feast to celebrate with us our happiness.\nEnjoy the food and drinks!',
-    rsvpQuestion: 'Will you celebrate with us?',
-    rsvpPrompt: 'Please let us know if you will be able to join us.',
     rsvpYes: 'I’ll be there!',
     rsvpNo: 'Unfortunately, I can’t make it :(',
     responseYes: 'We are delighted that you’ll be there.',
@@ -39,14 +33,10 @@ const translations = {
     pageTitle: 'Imbitasyon sa kasal',
     greeting: 'Kumusta!',
     personalGreeting: 'Kumusta, {name}!',
-    invitation: 'Imbitasyon sa kasal',
-    intro: 'Ito ang pambungad na bahagi — mag-scroll pababa upang makita ang iba pang bahagi ng imbitasyon.',
     dayTitle: 'Ang mahalagang araw',
     dayText: 'Disyembre 28, 2026\nAlas-2 ng hapon\nSa Gasta Residence',
     celebrationTitle: 'Pagdiriwang',
     celebrationText: 'Pagkatapos ng serimonya iniimbitahan namin kayo sa piging upang makipagdiwang kasama namin.\nMagpakabusog sa pagkain at sa inomin!',
-    rsvpQuestion: 'Makakasama ba namin kayo?',
-    rsvpPrompt: 'Sabihin lamang kung makakadalo kayo.',
     rsvpYes: 'Darating ako!',
     rsvpNo: 'Paumanhin, hindi ako makakarating :(',
     responseYes: 'Masaya kami na makakasama namin kayo.',
@@ -129,12 +119,10 @@ function renderGuest() {
   }
 
   rsvpSection.hidden = false;
-  rsvpEyebrow.textContent = text.rsvp;
   rsvpActions.replaceChildren();
 
   if (!guest.response) {
-    rsvpTitle.textContent = text.rsvpQuestion;
-    rsvpMessage.textContent = text.rsvpPrompt;
+    rsvpTitle.textContent = '';
     rsvpActions.append(
       createRsvpButton('Yes', text.rsvpYes),
       createRsvpButton('No', text.rsvpNo),
@@ -144,7 +132,6 @@ function renderGuest() {
 
   const isComing = guest.response === 'Yes';
   rsvpTitle.textContent = isComing ? text.responseYes : text.responseNo;
-  rsvpMessage.textContent = text.rsvpPrompt;
   rsvpActions.append(
     createRsvpButton(isComing ? 'No' : 'Yes', isComing ? text.changeToNo : text.changeToYes),
   );
@@ -218,9 +205,7 @@ async function loadGuest() {
     renderGuest();
   } catch (error) {
     rsvpSection.hidden = false;
-    rsvpEyebrow.textContent = copy().rsvp;
     rsvpTitle.textContent = copy().loadError;
-    rsvpMessage.textContent = '';
     rsvpActions.replaceChildren();
   } finally {
     window.clearTimeout(lookupTimeout);
